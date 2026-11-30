@@ -18,5 +18,10 @@ export default defineConfig(() => {
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
+    build: {
+      // Emit PDFs as real files instead of inlining them as base64 data URLs,
+      // which browsers block when opened in a new tab.
+      assetsInlineLimit: (filePath) => (filePath.endsWith('.pdf') ? false : undefined),
+    },
   };
 });

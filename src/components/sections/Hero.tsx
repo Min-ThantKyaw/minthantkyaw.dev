@@ -1,5 +1,5 @@
 import { type PointerEvent, useRef } from 'react';
-import { ArrowUpRight, Calendar, Clock, Download, Github, Linkedin, Mail, Map } from 'lucide-react';
+import { ArrowUpRight, Calendar, Clock, FileText, Github, Linkedin, Mail, Map } from 'lucide-react';
 import { CONTACT_LINKS, CV_URL, PROFILE_INFO } from '../../data';
 import { scrollToSection } from '../../lib/scroll';
 import Container from '../ui/Container';
@@ -79,9 +79,9 @@ export default function Hero() {
               View projects
               <ArrowUpRight className="h-4 w-4" />
             </ButtonLink>
-            <ButtonLink href={CV_URL} variant="outline" size="lg" download>
-              Download CV
-              <Download className="h-4 w-4" />
+            <ButtonLink href={CV_URL} variant="outline" size="lg" external>
+              View CV
+              <FileText className="h-4 w-4" />
             </ButtonLink>
           </div>
         </Reveal>

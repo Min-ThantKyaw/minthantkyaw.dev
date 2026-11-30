@@ -21,7 +21,7 @@ export default function Footer() {
 
         <a
           href={CV_URL}
-          download
+          download="MinThantKyaw.pdf"
           className="group inline-flex items-center gap-2 text-[13px] font-medium text-muted transition-colors hover:text-accent"
         >
           <Download className="h-3.5 w-3.5" />

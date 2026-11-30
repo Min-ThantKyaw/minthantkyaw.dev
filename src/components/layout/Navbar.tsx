@@ -1,5 +1,5 @@
 import { type MouseEvent, useEffect, useState } from 'react';
-import { ArrowUpRight, Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { CONTACT_LINKS, CV_URL, EMAIL_ADDRESS, NAV_ITEMS, SECTION_IDS, isNavbarScrolled } from '../../data';
 import { useTheme } from '../../hooks/useTheme';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
@@ -108,15 +108,17 @@ export default function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          <a
+          <ButtonLink
             href={CV_URL}
-            download
-            aria-label="Download CV"
-            title="Download CV"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+            variant="outline"
+            size="sm"
+            external
+            aria-label="View CV (opens in new tab)"
+            title="View CV"
           >
-            <Download className="h-4 w-4" />
-          </a>
+            View CV
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </ButtonLink>
 
           <button
             type="button"
@@ -126,17 +128,6 @@ export default function Navbar() {
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
-
-          <span className="hidden sm:inline-flex">
-            <ButtonLink
-              href="#contact"
-              size="sm"
-              onClick={(event) => handleNav(event, '#contact')}
-            >
-              Let&apos;s talk
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </ButtonLink>
-          </span>
 
           <button
             type="button"
@@ -185,16 +176,7 @@ export default function Navbar() {
             </nav>
 
             <div className="mt-auto pt-10">
-              <a
-                href={CV_URL}
-                download
-                className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
-              >
-                <Download className="h-4 w-4" />
-                Download CV
-              </a>
-
-              <p className="mt-8 font-mono text-[12px] uppercase tracking-[0.2em] text-muted">
+              <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-muted">
                 Email
               </p>
               <a

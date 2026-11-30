@@ -1,3 +1,5 @@
+import cvPdfUrl from '../../assets/MinThantKyaw.pdf';
+
 export interface ProfileInfo {
   readonly name: string;
   readonly role: string;
@@ -24,8 +26,8 @@ export interface ProfileInfo {
   }[];
 }
 
-/** Public path to the downloadable résumé. */
-export const CV_URL = '/Min-Thant-Kyaw-CV.pdf';
+/** Résumé PDF, resolved by Vite so the file is bundled and cache-busted. */
+export const CV_URL = cvPdfUrl;
 
 export const PROFILE_INFO: ProfileInfo = {
   name: "Min Thant Kyaw",

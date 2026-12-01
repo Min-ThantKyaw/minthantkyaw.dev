@@ -33,7 +33,7 @@ export default function Footer() {
         <button
           type="button"
           onClick={scrollToTop}
-          className="group inline-flex items-center gap-2 text-[13px] font-medium text-muted transition-colors hover:text-ink"
+          className="group inline-flex items-center gap-2 text-[13px] font-medium text-muted transition-colors hover:text-ink max-sm:hidden"
         >
           Back to top
           <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />

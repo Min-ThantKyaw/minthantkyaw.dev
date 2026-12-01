@@ -34,10 +34,12 @@ function ProjectCard({ project, featured }: { project: Project; featured?: boole
 
   const body = (
     <div className={cn('flex flex-1 flex-col', featured ? 'p-6 sm:p-8' : 'p-6')}>
-      <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-muted">
-        <span className="text-accent">{project.kind}</span>
-        <span aria-hidden="true" className="h-px w-4 bg-line-strong" />
-        {project.category} · {project.year}
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] uppercase tracking-[0.16em] text-muted">
+        <span className="whitespace-nowrap text-accent">{project.kind}</span>
+        <span aria-hidden="true" className="hidden h-px w-4 shrink-0 bg-line-strong sm:block" />
+        <span className="min-w-0">
+          {project.category} · {project.year}
+        </span>
       </p>
 
       <h3

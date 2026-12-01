@@ -66,11 +66,12 @@ export default function Hero() {
           </p>
         </Reveal>
 
-        <Reveal delay={240}>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <Reveal delay={240} className="w-full sm:w-auto">
+          <div className="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
             <ButtonLink
               href="#projects"
               size="lg"
+              className="w-full sm:w-auto"
               onClick={(event) => {
                 event.preventDefault();
                 scrollToSection('#projects', 24);
@@ -79,7 +80,13 @@ export default function Hero() {
               View projects
               <ArrowUpRight className="h-4 w-4" />
             </ButtonLink>
-            <ButtonLink href={CV_URL} variant="outline" size="lg" external>
+            <ButtonLink
+              href={CV_URL}
+              variant="outline"
+              size="lg"
+              external
+              className="w-full sm:w-auto"
+            >
               View CV
               <FileText className="h-4 w-4" />
             </ButtonLink>

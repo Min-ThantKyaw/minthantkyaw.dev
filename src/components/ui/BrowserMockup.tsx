@@ -120,13 +120,13 @@ export default function BrowserMockup({ variant, url, className }: BrowserMockup
 
   return (
     <div aria-hidden="true" className={cn('overflow-hidden bg-canvas', className)}>
-      <div className="flex items-center gap-2 border-b border-line bg-surface px-4 py-2.5">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 border-b border-line bg-surface px-4 py-2.5">
         <span className="flex gap-1.5">
           <span className="h-2 w-2 rounded-full bg-line-strong" />
           <span className="h-2 w-2 rounded-full bg-line-strong" />
           <span className="h-2 w-2 rounded-full bg-line-strong" />
         </span>
-        <span className="ml-2 flex-1 truncate rounded-md border border-line bg-canvas px-3 py-1 font-mono text-[11px] text-muted">
+        <span className="ml-2 min-w-0 truncate rounded-md border border-line bg-canvas px-3 py-1 font-mono text-[11px] text-muted">
           {url}
         </span>
       </div>

@@ -59,7 +59,7 @@ export default function Navbar() {
             : 'border-transparent bg-transparent',
         )}
       >
-      <Container className="flex h-16 items-center justify-between gap-6 sm:h-20">
+      <Container className="flex h-16 items-center justify-between gap-4 sm:h-20 sm:gap-6">
         {/* Brand */}
         <a
           href="#"
@@ -73,7 +73,7 @@ export default function Navbar() {
           >
             M
           </span>
-          <span className="font-display text-sm font-semibold tracking-tight text-ink sm:text-[15px]">
+          <span className="hidden font-display text-sm font-semibold tracking-tight text-ink min-[300px]:inline sm:text-[15px]">
             minthantkyaw<span className="text-accent">.dev</span>
           </span>
         </a>
@@ -108,17 +108,19 @@ export default function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          <ButtonLink
-            href={CV_URL}
-            variant="outline"
-            size="sm"
-            external
-            aria-label="View CV (opens in new tab)"
-            title="View CV"
-          >
-            View CV
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </ButtonLink>
+          <div className={cn('hidden', !open && 'sm:block')}>
+            <ButtonLink
+              href={CV_URL}
+              variant="outline"
+              size="sm"
+              external
+              aria-label="View CV (opens in new tab)"
+              title="View CV"
+            >
+              View CV
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </ButtonLink>
+          </div>
 
           <button
             type="button"

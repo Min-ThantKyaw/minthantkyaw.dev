@@ -89,16 +89,17 @@ export default function Contact() {
     >
       <div className="mt-12 grid gap-14 lg:grid-cols-12 lg:gap-10">
         {/* Direct contact */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <Reveal>
             <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-muted">Email</p>
 
             <div className="mt-3 flex items-start gap-3">
               <a
                 href={`mailto:${EMAIL_ADDRESS}`}
-                className="break-all font-display text-[clamp(1.35rem,3.4vw,2.1rem)] font-medium leading-tight tracking-tight text-ink transition-colors hover:text-accent"
+                className="min-w-0 break-words font-display text-[clamp(1.1rem,3.4vw,2.1rem)] font-medium leading-tight tracking-tight text-ink transition-colors hover:text-accent"
               >
-                {EMAIL_ADDRESS}
+                {EMAIL_ADDRESS.split('@')[0]}
+                <wbr />@{EMAIL_ADDRESS.split('@')[1]}
               </a>
               <button
                 type="button"
@@ -156,7 +157,7 @@ export default function Contact() {
         </div>
 
         {/* Form */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <Reveal delay={100}>
             <form
               onSubmit={handleSubmit}

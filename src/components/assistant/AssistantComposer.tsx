@@ -57,8 +57,10 @@ export default function AssistantComposer({ disabled, onSend, onClear }: Assista
         </button>
       </div>
 
-      <div className="mt-2 flex items-center justify-between gap-2 px-1">
-        <span className="text-[10px] text-muted">Enter to send · Shift+Enter for a new line</span>
+      <div className="mt-2 flex items-center justify-end gap-2 px-1 sm:justify-between">
+        <span className="hidden text-[10px] text-muted sm:inline">
+          Enter to send · Shift+Enter for a new line
+        </span>
         <button
           type="button"
           onClick={onClear}

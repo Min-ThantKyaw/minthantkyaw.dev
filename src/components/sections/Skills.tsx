@@ -27,26 +27,21 @@ export default function Skills() {
                 category.featured ? 'border-2 border-transparent' : 'border border-line',
               )}
             >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-3">
-                  <h3
-                    className={cn(
-                      'font-display font-medium tracking-tight text-ink',
-                      category.featured ? 'text-xl' : 'text-base',
-                    )}
-                  >
-                    {category.label}
-                  </h3>
-                  {category.featured && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[12px] uppercase tracking-[0.14em] text-accent">
-                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      Core focus
-                    </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <h3
+                  className={cn(
+                    'font-display font-medium tracking-tight text-ink',
+                    category.featured ? 'text-xl' : 'text-base',
                   )}
-                </div>
-                <span className="font-mono text-[11px] tracking-[0.16em] text-muted">
-                  {String(category.items.length).padStart(2, '0')}
-                </span>
+                >
+                  {category.label}
+                </h3>
+                {category.featured && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[12px] uppercase tracking-[0.14em] text-accent">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    Core focus
+                  </span>
+                )}
               </div>
 
               {category.note && (

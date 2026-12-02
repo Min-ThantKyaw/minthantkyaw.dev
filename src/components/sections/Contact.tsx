@@ -1,9 +1,15 @@
 import { type FormEvent, useEffect, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Loader2, MapPin } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Loader2, Mail, MapPin } from 'lucide-react';
 import { CONTACT_LINKS, CONTACT_SECTION, EMAIL_ADDRESS, PROFILE_INFO } from '../../data';
 import Section from '../ui/Section';
 import Reveal from '../ui/Reveal';
 import { Button } from '../ui/Button';
+
+const SOCIAL_ICONS = {
+  linkedin: Linkedin,
+  github: Github,
+  email: Mail,
+} as const;
 
 const LABEL_CLASS = 'block text-[13px] font-medium text-muted';
 
@@ -120,29 +126,37 @@ export default function Contact() {
 
           <Reveal delay={80}>
             <div className="mt-8 border-t border-line">
-              {socials.map((link) => (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center justify-between gap-4 border-b border-line py-4"
-                >
-                  <span className="flex min-w-0 items-baseline gap-3">
-                    <span className="w-16 shrink-0 font-mono text-[12px] uppercase tracking-[0.18em] text-muted">
-                      {link.label}
+              {socials.map((link) => {
+                const Icon = SOCIAL_ICONS[link.id];
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={link.label}
+                    className="group flex items-center justify-between gap-4 border-b border-line py-4"
+                  >
+                    <span className="flex min-w-0 items-center gap-3">
+                      <Icon
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-accent sm:hidden"
+                      />
+                      <span className="hidden w-16 shrink-0 font-mono text-[12px] uppercase tracking-[0.18em] text-muted sm:block">
+                        {link.label}
+                      </span>
+                      <span className="truncate text-sm text-ink transition-colors group-hover:text-accent">
+                        {link.value}
+                      </span>
                     </span>
-                    <span className="truncate text-sm text-ink transition-colors group-hover:text-accent">
-                      {link.value}
-                    </span>
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              ))}
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                );
+              })}
             </div>
           </Reveal>
 
-          <Reveal delay={140}>
+          <Reveal delay={140} className="hidden sm:block">
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
               <span className="inline-flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-accent" />

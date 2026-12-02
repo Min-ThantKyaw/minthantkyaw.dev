@@ -99,7 +99,7 @@ export default function Contact() {
           <Reveal>
             <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-muted">Email</p>
 
-            <div className="mt-3 flex items-start gap-3">
+            <div className="mt-3 flex items-center gap-3">
               <a
                 href={`mailto:${EMAIL_ADDRESS}`}
                 className="min-w-0 break-words font-display text-[clamp(1.1rem,3.4vw,2.1rem)] font-medium leading-tight tracking-tight text-ink transition-colors hover:text-accent"
@@ -111,7 +111,7 @@ export default function Contact() {
                 type="button"
                 onClick={copyEmail}
                 aria-label={copied ? 'Email copied' : 'Copy email address'}
-                className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
               >
                 {copied ? <Check className="h-4 w-4 text-accent" /> : <Copy className="h-4 w-4" />}
               </button>
